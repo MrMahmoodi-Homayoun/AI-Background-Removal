@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BG Remover - AI Background Removal Tool</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./css/Style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="nav-brand">
+                    <i class="fas fa-magic"></i>
+                    BG Remover
+                </a>
+                <a href="#upload" class="nav-btn">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    Try Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Remove Backgrounds in <span class="highlight">Seconds</span></h1>
+                    <p class="hero-description">AI-powered background removal tool. Fast, accurate, and completely free.</p>
+                    <div class="hero-buttons">
+                        <a href="#upload" class="btn btn-primary">
+                            <i class="fas fa-sparkles"></i>
+                            Remove Background Now
+                        </a>
+                        <a href="#how-it-works" class="btn btn-secondary">
+                            <i class="fas fa-circle-info"></i>
+                            How It Works
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-card before">
+                        <img src="./img/before.jpg" alt="Before" class="card-image">
+                        <div class="card-label">Before</div>
+                    </div>
+                    <div class="floating-card after">
+                        <img src="./img/no background.png" alt="After" class="card-image">
+                        <div class="card-label">After</div>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-robot"></i>
+                        AI Powered
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload" class="upload-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upload Your Image</h2>
+                <p>Supported formats: JPG, PNG, WEBP • Max 5MB</p>
+            </div>
+            
+            <div class="upload-card">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag & Drop your image</h3>
+                        <p>or click to browse files</p>
+                        <input type="file" id="fileInput" accept="image/*" class="d-none">
+                    </div>
+                </div>
+                
+                <div class="preview-section" id="previewArea">
+                    <div class="preview-header">
+                        <h4>Image Preview</h4>
+                    </div>
+                    <div class="preview-grid">
+                        <div class="preview-card">
+                            <div class="preview-image-container">
+                                <img id="previewImage" class="preview-image" alt="Original Image">
+                            </div>
+                            <div class="preview-label">
+                                <i class="fas fa-image"></i>
+                                Original
+                            </div>
+                        </div>
+                        <div class="preview-card">
+                            <div class="preview-image-container result-placeholder" id="resultPlaceholder">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                                <p>Processed image will appear here</p>
+                            </div>
+                            <img id="resultPreview" class="preview-image result-preview" alt="Result" style="display: none;">
+                            <div class="preview-label">
+                                <i class="fas fa-sparkles"></i>
+                                Background Removed
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="processBtn" class="btn btn-primary btn-process">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            Remove Background
+                        </button>
+                        <button id="downloadBtn" class="btn btn-success btn-download" style="display: none;">
+                            <i class="fas fa-download"></i>
+                            Download Result
+                        </button>
+                        <button id="resetBtn" class="btn btn-outline">
+                            <i class="fas fa-refresh"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="loading-section" id="loadingSection">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <h4>Processing with AI...</h4>
+                        <p>This may take a few seconds</p>
+                    </div>
+                </div>
+                
+                <div class="comparison-section" id="comparisonContainer">
+                    <div class="section-header">
+                        <h4>Before & After Comparison</h4>
+                    </div>
+                    <div class="comparison-slider" id="comparisonSlider">
+                        <div class="comparison-container">
+                            <img id="comparisonAfter" class="comparison-image" alt="After">
+                            <div class="comparison-before">
+                                <img id="comparisonBefore" class="comparison-image" alt="Before">
+                                <div class="comparison-label before-label">
+                                    <i class="fas fa-image"></i>
+                                    Before
+                                </div>
+                            </div>
+                            <div class="comparison-slider-handle">
+                                <i class="fas fa-arrows-left-right"></i>
+                            </div>
+                            <div class="comparison-label after-label">
+                                <i class="fas fa-sparkles"></i>
+                                After
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="how-it-works" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Three simple steps to remove backgrounds from your images</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h4>Upload Image</h4>
+                    <p>Drag & drop or select an image from your device</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI Processing</h4>
+                    <p>Our AI automatically detects and removes the background</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h4>Download Result</h4>
+                    <p>Download your image with transparent background</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-magic"></i>
+                    BG Remover
+                </div>
+                <div class="footer-text">
+                    <p>&copy; 2025 - Created with <i class="fas fa-heart"></i> by Homayoun for you</p>
+                    <p class="footer-subtext">Powered by MediaPipe AI Technology</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+    <script src="./js/Script.js"></script>
+</body>
+</html>
